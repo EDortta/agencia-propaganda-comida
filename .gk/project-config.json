@@ -1,0 +1,76 @@
+{
+  "agents": [
+    "amazonq",
+    "claude",
+    "cursor",
+    "gemini",
+    "openai-agents",
+    "policy:architecture-classification",
+    "policy:communication",
+    "policy:council",
+    "policy:credentials-operations",
+    "policy:design-standards",
+    "policy:domains-and-capabilities",
+    "policy:governance-precedence",
+    "policy:issue-automation",
+    "policy:privacy-compliance",
+    "policy:programmer",
+    "policy:reviewer",
+    "policy:security",
+    "policy:security-standards",
+    "windsurf"
+  ],
+  "automation_commands": [],
+  "capabilities": [
+    "adopt-existing-project"
+  ],
+  "capability_domains": {
+    "adopt-existing-project": "shell"
+  },
+  "config_version": 4,
+  "domains": [
+    "shell"
+  ],
+  "frameworks": [],
+  "governance_files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".cursorrules",
+    ".windsurfrules",
+    "docs/software-overview.md",
+    "docs/limits.md",
+    ".docs/governancekit-integration.json",
+    ".gk/manifest.json",
+    ".governancekit-identity.json",
+    "docs/required-reading.md",
+    "docs/issues",
+    "handoff.md"
+  ],
+  "integration_status": "ok",
+  "languages": [
+    "shell"
+  ],
+  "notes": [
+    "detected 21 non-governance file(s); adoption flow should inspect before writing",
+    "provider credentials stay outside project-config.json; use credential_ref only"
+  ],
+  "package_managers": [],
+  "project_name": "agencia-propaganda-comida",
+  "project_state": "existing",
+  "providers": [
+    {
+      "base_url": null,
+      "credential_ref": null,
+      "mode": "manual",
+      "model": null,
+      "name": "manual",
+      "purpose": null,
+      "role": "primary",
+      "validation": "manual"
+    }
+  ],
+  "required_reading": [],
+  "scope_summary": null,
+  "selected_agent": null
+}
