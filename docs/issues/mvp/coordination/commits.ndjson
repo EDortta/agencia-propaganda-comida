@@ -1,0 +1,1 @@
+{"record_type":"ledger_state","work_id":"WK-20260824-multi-agent-mvp","date":"2026-08-24","next_sequence":1,"approved_since_last_council":0,"last_council_id":0,"delivery_freeze":false,"note":"Append new commit and council-state records only; do not rewrite prior lines silently."}

@@ -49,3 +49,7 @@ scripts/agent-worktree.sh
 
 # Per-instance host identity (never tracked)
 .governancekit-identity.json
+
+# node_modules artifacts from a broken/partial install — never track
+.node_modules_root_incomplete/
+.node_modules_root_shadow_2/

@@ -11,6 +11,7 @@ Referências principais:
 - GitHub issue #27 — ordem de implementação, dependências e Definition of Done;
 - `docs/software-overview.md` — contexto e arquitetura do produto;
 - `docs/limits.md` — limites e invariantes;
+- `docs/issues/mvp/coordination/README.md` — protocolo de execução paralela;
 - este diretório — estado operacional para agentes e handoffs.
 
 ## Objetivo
@@ -58,3 +59,9 @@ Esses projetos não podem fornecer:
 - dependências internas.
 
 ZeeCard e WA-Keeper foram usados apenas como referências conceituais de UX/UI.
+
+## Execução paralela
+
+Quando a implementação rodar com múltiplos agentes, a fila, o ledger de commits,
+as críticas obrigatórias por commit e os concílios a cada cinco commits
+aprovados devem ser registrados em `docs/issues/mvp/coordination/`.

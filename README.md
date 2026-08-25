@@ -1,10 +1,30 @@
-# Agência de Propaganda para Comida
+# Agencia de Propaganda para Comida
 
-Aplicação web **mobile first** para ajudar pequenos negócios de alimentação a criar propaganda visual profissional, reutilizável e de baixo custo operacional, sem exigir conhecimento de design.
+Aplicacao web **mobile first** para ajudar pequenos negocios de alimentacao a criar propaganda visual profissional, reutilizavel e de baixo custo operacional, sem exigir conhecimento de design.
 
-O primeiro caso real é a **Merlin Marmitas**. A usuária deve conseguir produzir cardápios do dia, promoções e campanhas pelo celular em poucos passos, reutilizando pratos, fotos, textos, layouts e identidades visuais já existentes.
+O primeiro caso real e a **Merlin Marmitas**. A usuaria deve conseguir produzir cardapios do dia, promocoes e campanhas pelo celular em poucos passos, reutilizando pratos, fotos, textos, layouts e identidades visuais ja existentes.
 
-> Este README é a referência de produto e de fronteiras arquiteturais para desenvolvimento, revisão e governance. O planejamento executável está nas issues, especialmente #1 e #27.
+> Este README e a referencia de produto e de fronteiras arquiteturais para desenvolvimento, revisao e governance. O planejamento executavel esta nas issues, especialmente #1 e #27.
+
+## Bootstrap tecnico local
+
+Base inicial da `#16`:
+
+- `apps/web`: Next.js + React + TypeScript
+- `packages/domain`: tipos de dominio e IDs estaveis
+- `drizzle/0000_foundation.sql`: schema inicial versionado
+- `docker-compose.yml`: ambiente local isolado
+- `.env.example`: configuracao minima sem segredos rastreados
+
+### Subir localmente
+
+1. `cp .env.example .env`
+2. `npm install`
+3. `npm run dev`
+
+Ou com Docker:
+
+1. `docker compose up web`
 
 ## 1. Problema
 

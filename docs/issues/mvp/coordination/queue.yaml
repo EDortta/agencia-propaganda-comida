@@ -1,0 +1,87 @@
+work_id: WK-20260824-multi-agent-mvp
+date: 2026-08-24
+integration_branch: development
+default_worker_model: gpt-5.6-luna
+default_critic_model: gpt-5.6-luna
+default_council_model: gpt-5.6-terra
+next_commit_sequence: 1
+approved_since_last_council: 0
+last_council_id: 0
+delivery_freeze: false
+fronts:
+  - front_id: F0-foundation
+    priority: 1
+    issues: [16, 17, 15, 26]
+    status: in_progress
+    claimed_by: codex-main
+    branch: feature/gh-16/bootstrap-tecnico
+    worktree: /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida
+    blocked_by:
+      - Revisao do resultado inexistente da rotina concluida; execucao manual da #16 em andamento
+    notes:
+      - "#17 nao pode comecar antes de #16 ser revisada"
+      - "#15 e #26 acompanham a base tecnica e os contratos"
+      - "Branch manual aberta apos confirmar ausencia de PR/branch da rotina agendada"
+    last_update: 2026-08-24T13:20:00-03:00
+  - front_id: F1-visual-engine
+    priority: 2
+    issues: [2, 3, 4, 12, 23]
+    status: queued
+    claimed_by: null
+    branch: null
+    worktree: null
+    blocked_by:
+      - Contratos estruturais da issue #17
+    notes:
+      - "Pode paralelizar com F2 depois de #17"
+    last_update: 2026-08-24
+  - front_id: F2-reusable-data
+    priority: 3
+    issues: [11, 5, 10, 24]
+    status: queued
+    claimed_by: null
+    branch: null
+    worktree: null
+    blocked_by:
+      - Base tecnica da issue #16
+      - Contratos estruturais da issue #17
+    notes:
+      - "Sequencia interna preferida: #11 -> #5 -> #10 -> #24"
+    last_update: 2026-08-24
+  - front_id: F3-core-flow
+    priority: 4
+    issues: [13, 21, 6, 18, 19, 9]
+    status: queued
+    claimed_by: null
+    branch: null
+    worktree: null
+    blocked_by:
+      - Estrutura definida por #17
+      - Dados reutilizaveis basicos de #11 e #5
+    notes:
+      - "#18 e #19 devem sustentar o editor #9"
+    last_update: 2026-08-24
+  - front_id: F4-campaigns-delivery
+    priority: 5
+    issues: [7, 20, 8, 14, 22, 25]
+    status: queued
+    claimed_by: null
+    branch: null
+    worktree: null
+    blocked_by:
+      - Renderer estavel da issue #12
+      - Versionamento da issue #19
+      - Fluxos principais utilizaveis
+    notes:
+      - "#25 fecha o release do MVP"
+    last_update: 2026-08-24
+agents:
+  - agent_id: codex-main
+    role: implementer
+    model: gpt-5.6
+    status: active
+    front_id: F0-foundation
+    branch: feature/gh-16/bootstrap-tecnico
+    worktree: /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida
+    started_at: 2026-08-24T13:20:00-03:00
+    last_update: 2026-08-24T13:20:00-03:00

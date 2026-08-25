@@ -10,6 +10,7 @@ versionados no próprio repositório.
 - `docs/limits.md` — limites e invariantes que o agente não pode violar.
 - `docs/project-rules.md` — regras específicas deste projeto (project-owned).
 - `docs/issues/mvp/README.md` — épica ativa do GovernanceKit e estado operacional.
+- `docs/issues/mvp/coordination/README.md` — protocolo de execução paralela, crítica de commits e concílio.
 
 ## Fontes locais
 

@@ -34,19 +34,40 @@ tecnico.md` (GitHub issue #16) numa branch `feature/gh-16/bootstrap-tecnico`
 e abrir PR contra `development`. Ela não tem SSH/sudo/Cloudflare — infra fica
 só preparada, nunca executada. Ver `handoff.md` para detalhes.
 
+Em `2026-08-24`, foi criado o protocolo persistente de execução paralela em
+`docs/issues/mvp/coordination/` para suportar múltiplos agentes de baixo custo,
+crítica obrigatória de cada commit e concílio formal a cada cinco commits
+aprovados.
+
+Na mesma data, a execução manual da #16 foi retomada diretamente na branch
+`feature/gh-16/bootstrap-tecnico`: o scaffold técnico foi criado localmente e
+`F0-foundation` ficou `in_progress`, mas a frente parou antes do primeiro
+commit porque o lint/toolchain ficou inconsistente após uma instalação parcial
+de npm na raiz.
+
 ## Próximo passo
 
-Depois de revisar o PR da rotina, executar a GitHub issue #17 antes de
-avançar para os fluxos funcionais.
+Eliminar o bloqueio de lint da #16 e fechar a fundação antes de qualquer outra
+movimentação. Não abrir novas frentes de implementação enquanto
+`feature/gh-16/bootstrap-tecnico` não tiver pelo menos o primeiro commit
+validado e criticado.
 
 ## Next Step (DO THIS FIRST)
 
-Checar o resultado da rotina `trig_012G5bbRQKskMqE7uuuGhjNh`
-(`https://claude.ai/code/routines/trig_012G5bbRQKskMqE7uuuGhjNh`): ler o PR
-aberto contra `development`, `docs/adr/0001-tech-stack.md` e
-`infra/deploy/PENDING-APPROVAL.md`. Confirmar/redirecionar a stack, revisar e
-mergear o PR, e só então trabalhar manualmente os itens de infra pendentes
-(DNS, nginx em `frida`, `deploy.sh`) antes de seguir para a GitHub issue #17.
+Retomar `feature/gh-16/bootstrap-tecnico` e consertar a toolchain local antes
+de tocar infra:
+
+1. Limpar o estado npm incompleto da raiz sem perder trabalho local.
+2. Reinstalar/normalizar as dependências necessárias para `lint` em
+   `apps/web`.
+3. Rodar e registrar `lint`, `typecheck`, `next build` e
+   `node scripts/check-foundation.mjs`.
+4. Só então preparar o primeiro commit da #16 e registrar a crítica do commit
+   em `docs/issues/mvp/coordination/commits.ndjson`.
+
+Infra continua bloqueada até aparecer credencial Cloudflare válida da conta
+`edortta71@gmail.com`; o diagnóstico atual é: `dom1` está no ar em `80/443`,
+mas `443` responde com o certificado/vhost default de `frida`.
 
 ## Não fazer agora
 

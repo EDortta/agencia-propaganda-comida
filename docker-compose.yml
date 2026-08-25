@@ -1,0 +1,28 @@
+services:
+  web:
+    image: node:22-bookworm
+    working_dir: /workspace
+    command: sh -lc "npm install && npm run dev --workspace @merlin/web -- --hostname 0.0.0.0"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/workspace
+      - node_modules_root:/workspace/node_modules
+      - web_node_modules:/workspace/apps/web/node_modules
+      - app_data:/workspace/data
+      - asset_data:/workspace/storage/assets
+      - render_data:/workspace/storage/renders
+    environment:
+      APP_ENV: development
+      DATABASE_URL: file:./data/app.db
+      ASSET_ROOT: ./storage/assets
+      RENDER_ROOT: ./storage/renders
+      PRIVATE_IMAGE_BASE_URL: /api/assets
+      AI_PROVIDER: disabled
+
+volumes:
+  node_modules_root:
+  web_node_modules:
+  app_data:
+  asset_data:
+  render_data:
