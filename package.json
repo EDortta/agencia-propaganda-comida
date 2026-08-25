@@ -1,0 +1,7 @@
+{
+  "name": "agencia-propaganda-comida",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ]
+}
