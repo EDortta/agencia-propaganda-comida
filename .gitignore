@@ -53,3 +53,6 @@ scripts/agent-worktree.sh
 # node_modules artifacts from a broken/partial install — never track
 .node_modules_root_incomplete/
 .node_modules_root_shadow_2/
+
+# workspace root install (npm workspaces hoist here)
+/node_modules/
