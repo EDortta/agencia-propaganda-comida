@@ -19,10 +19,13 @@ fronts:
     blocked_by: []
     notes:
       - "#16 destravada: toolchain de lint corrigida (next hoisted na raiz do workspace), lint/typecheck/build/db:check verdes; commits 183aadd e 06d7e3f criticados e approved (ver commits.ndjson seq 1-2)"
-      - "#15 ja tem progresso independente: sessao agencia-propaganda-comida-01 commitou 44b2f55 (packages/domain, decideAiCostTier/idempotencia) na branch feature/gh-17/domain-foundation; reconciliar o package.json raiz (workspaces apps/*+packages/* vs so packages/*) no merge para development"
+      - "#15 tem progresso (commit 44b2f55, packages/domain: decideAiCostTier/idempotencia) na branch feature/gh-17/domain-foundation, mas SEM critica independente ainda (workflow interrompido antes do critic rodar) - nao conta para o lote do concilio ate ser revisado (ver commits.ndjson seq 3, critique_status pending_review)"
+      - "#17 BLOQUEADA (nao chegou a commitar): origin/development nao tem NENHUM scaffold de packages/domain (sem root package.json, sem tsconfig.base.json, sem packages/domain/src/index.ts) - esse scaffold so existe na branch feature/gh-16/bootstrap-tecnico, ainda nao mesclada. O agente do front #17 recusou corretamente criar um scaffold duplicado/paralelo e retornou blocked. O agente do front #15, sem essa mesma trava explicita, RECRIOU um root package.json minimo e os 6 tipos-base (Dish/Theme/Campaign/Creative/Asset/RenderJob) em paralelo na propria branch gh-17 - duplicacao real a reconciliar no merge com gh-16, ainda nao feita."
+      - "Antes de retomar #17/#26: decidir se feature/gh-17/domain-foundation deve re-basear em feature/gh-16/bootstrap-tecnico (ou aguardar #16 mesclar em development) para eliminar o scaffold duplicado, em vez de partir de development como fez esta rodada"
       - "Checkout /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida e compartilhado por 2 sessoes sem worktree; colisao de branch ja ocorreu uma vez (2026-08-25) e foi resolvida sem perda. Proxima frente paralela deve usar git worktree add, nao trocar branch neste checkout"
       - "#26 (privacidade/LGPD) segue nao iniciada"
-    last_update: 2026-08-25T15:38:19-03:00
+      - "Decisao de arquitetura em aberto, levantada pelo operador 2026-08-25: multi-tenant (vender a mesma solucao para outros clientes) nao esta documentado em nenhum lugar; docs/limits.md #10 exclui so 'multi-tenancy sofisticado' do MVP, nao decide se as entidades de dominio devem reservar businessId/tenantId desde ja. Operador optou por consultar @CodexBridge e voltar com issues antes de qualquer novo commit de dominio - #17/#26 pausadas ate la."
+    last_update: 2026-08-25T16:01:00-03:00
   - front_id: F1-visual-engine
     priority: 2
     issues: [2, 3, 4, 12, 23]
@@ -88,9 +91,11 @@ agents:
   - agent_id: agencia-propaganda-comida-01
     role: implementer
     model: unknown
-    status: active
+    status: closed
     front_id: F0-foundation
     branch: feature/gh-17/domain-foundation
-    worktree: /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida (ate 2026-08-25; migrando para worktree separada apos colisao de checkout)
+    worktree: null
     started_at: unknown
-    last_update: 2026-08-25T15:38:19-03:00
+    last_update: 2026-08-25T16:01:00-03:00
+    notes:
+      - "Sessao encerrada por pedido do operador. Deixou commit 44b2f55 (#15) pendente de critica e push feito por outra sessao a pedido do operador. #17 blocked (sem commit), #26 nao iniciada. Ver handoff.md 2026-08-25 para detalhe completo."
