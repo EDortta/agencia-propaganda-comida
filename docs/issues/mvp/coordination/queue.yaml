@@ -4,8 +4,8 @@ integration_branch: development
 default_worker_model: gpt-5.6-luna
 default_critic_model: gpt-5.6-luna
 default_council_model: gpt-5.6-terra
-next_commit_sequence: 1
-approved_since_last_council: 0
+next_commit_sequence: 3
+approved_since_last_council: 2
 last_council_id: 0
 delivery_freeze: false
 fronts:
@@ -16,13 +16,13 @@ fronts:
     claimed_by: codex-main
     branch: feature/gh-16/bootstrap-tecnico
     worktree: /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida
-    blocked_by:
-      - Revisao do resultado inexistente da rotina concluida; execucao manual da #16 em andamento
+    blocked_by: []
     notes:
-      - "#17 nao pode comecar antes de #16 ser revisada"
-      - "#15 e #26 acompanham a base tecnica e os contratos"
-      - "Branch manual aberta apos confirmar ausencia de PR/branch da rotina agendada"
-    last_update: 2026-08-24T13:20:00-03:00
+      - "#16 destravada: toolchain de lint corrigida (next hoisted na raiz do workspace), lint/typecheck/build/db:check verdes; commits 183aadd e 06d7e3f criticados e approved (ver commits.ndjson seq 1-2)"
+      - "#15 ja tem progresso independente: sessao agencia-propaganda-comida-01 commitou 44b2f55 (packages/domain, decideAiCostTier/idempotencia) na branch feature/gh-17/domain-foundation; reconciliar o package.json raiz (workspaces apps/*+packages/* vs so packages/*) no merge para development"
+      - "Checkout /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida e compartilhado por 2 sessoes sem worktree; colisao de branch ja ocorreu uma vez (2026-08-25) e foi resolvida sem perda. Proxima frente paralela deve usar git worktree add, nao trocar branch neste checkout"
+      - "#26 (privacidade/LGPD) segue nao iniciada"
+    last_update: 2026-08-25T15:38:19-03:00
   - front_id: F1-visual-engine
     priority: 2
     issues: [2, 3, 4, 12, 23]
@@ -79,9 +79,18 @@ agents:
   - agent_id: codex-main
     role: implementer
     model: gpt-5.6
-    status: active
+    status: idle
     front_id: F0-foundation
     branch: feature/gh-16/bootstrap-tecnico
     worktree: /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida
     started_at: 2026-08-24T13:20:00-03:00
-    last_update: 2026-08-24T13:20:00-03:00
+    last_update: 2026-08-25T15:38:19-03:00
+  - agent_id: agencia-propaganda-comida-01
+    role: implementer
+    model: unknown
+    status: active
+    front_id: F0-foundation
+    branch: feature/gh-17/domain-foundation
+    worktree: /home/esteban/Sync/Projects/InovacaoSistemas/agencia-propaganda-comida (ate 2026-08-25; migrando para worktree separada apos colisao de checkout)
+    started_at: unknown
+    last_update: 2026-08-25T15:38:19-03:00
