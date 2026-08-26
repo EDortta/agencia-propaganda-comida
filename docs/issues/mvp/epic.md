@@ -37,6 +37,7 @@ Ao final desta épica, a operadora deverá conseguir:
 ### Fase 0 — Fundação
 
 - GitHub #16 — bootstrap técnico, persistência e infraestrutura isolada;
+- GitHub #28 — reservar identificação de negócio/tenant nas entidades de domínio;
 - GitHub #17 — separar content/template/theme/render;
 - GitHub #15 — política de IA, cache e custo;
 - GitHub #26 — privacidade e tratamento de dados.

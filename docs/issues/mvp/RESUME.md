@@ -26,11 +26,12 @@ Em aberto dentro de F0:
   `gh-16`; reconciliar no merge.
 - `#26` (privacidade/LGPD) — não iniciada.
 - 2 CVEs high (`drizzle-orm`, `sharp`) — atualizar antes de uso com dado real.
-- **Decisão de arquitetura em aberto (levantada pelo operador 2026-08-25):**
-  multi-tenant (mesma solução para outros clientes). Não documentado em
-  lugar nenhum; `docs/limits.md` #10 só exclui multi-tenancy *sofisticado* do
-  MVP. Operador vai decidir com `@CodexBridge` antes de qualquer novo commit
-  de domínio — **#17 e #26 pausadas até essa decisão voltar.**
+- **Decisão de arquitetura resolvida (operador, 2026-08-26):** reservar
+  `businessId`/`tenantId` nas entidades de domínio, formalizada em
+  **GitHub #28**, antes de retomar #17/#26 — retrofit depois de #5/#7/#19
+  seria caro, reservar agora é barato. `docs/limits.md` #10 segue válido sem
+  alteração de espírito: só o campo é reservado, multi-tenancy *sofisticado*
+  continua fora do MVP.
 
 Frentes F1-F4 seguem bloqueadas em `queue.yaml` até `#17` fechar. Checkout
 compartilhado (sem worktree) já causou uma colisão de branch em 2026-08-25
@@ -40,9 +41,8 @@ checkout.
 
 ## Next Step (DO THIS FIRST)
 
-1. Aguardar o operador voltar com a decisão de multi-tenant (`businessId`
-   nas entidades de domínio ou não) via `@CodexBridge`. Não commitar nada
-   novo em `packages/domain` antes disso.
+1. Implementar `#28` (reservar `businessId`/`tenantId` nas entidades de
+   domínio) antes de qualquer novo commit de `#17`/`#26`.
 2. Decidir se `feature/gh-17/domain-foundation` deve re-basear em
    `feature/gh-16/bootstrap-tecnico` (ou aguardar `#16` mesclar em
    `development`) antes de retomar `#17` — resolve o scaffold ausente/
